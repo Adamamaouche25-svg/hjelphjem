@@ -120,22 +120,23 @@
         <div class="contact-line"><strong>📞 Telefon</strong><br>Legg inn et godkjent kontaktnummer her før publisering.</div>
         <div class="contact-line"><strong>✉️ E-post</strong><br>Legg inn bedriftens e-postadresse her før publisering.</div>
       </div>
-      <form id="bookingForm">
+      <form id="bookingForm" action="https://formsubmit.app/f/qpy6afv4d4" method="POST">
+        <input type="hidden" name="_subject" value="Ny forespørsel fra HjelpHjem">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
         <h2 style="margin:0;color:#12243a">Send en forespørsel</h2>
         <p style="margin:5px 0 14px;color:#607084">Fyll inn det som trengs, så kan dere avtale videre.</p>
         <label for="service">Hva trenger du hjelp med?</label>
-        <select id="service" required>
+        <select id="service" name="tjeneste" required>
           <option value="">Velg en tjeneste</option><option>Bilvask</option><option>Sykkelvask</option><option>Snømåking</option><option>Hagearbeid</option><option>Annet</option>
         </select>
         <div class="form-row">
-          <div><label for="name">Navn</label><input id="name" required placeholder="Ditt navn"></div>
-          <div><label for="contact">Hvordan kan vi kontakte deg?</label><input id="contact" required placeholder="Telefon eller e-post"></div>
+          <div><label for="name">Navn</label><input id="name" name="navn" required placeholder="Ditt navn"></div>
+          <div><label for="contact">Hvordan kan vi kontakte deg?</label><input id="contact" name="kontaktinformasjon" required placeholder="Telefon eller e-post"></div>
         </div>
         <label for="details">Beskriv gjerne oppgaven</label>
-        <textarea id="details" placeholder="Hva ønsker du hjelp med? Når passer det?"></textarea>
-        <button class="btn" style="width:100%;margin-top:18px" type="submit">Lag forespørsel</button>
-        <p class="notice">Dette er foreløpig en nettsidemal: skjemaet sender ikke informasjon. Koble det til en e-post eller bestillingstjeneste før nettsiden publiseres. Ikke skriv sensitive opplysninger her.</p>
-        <div class="result" id="result" role="status"></div>
+        <textarea id="details" name="beskrivelse" placeholder="Hva ønsker du hjelp med? Når passer det?"></textarea>
+        <button class="btn" style="width:100%;margin-top:18px" type="submit">Send forespørsel</button>
+        <p class="notice">Ikke skriv sensitive opplysninger eller full hjemmeadresse i skjemaet. HjelpHjem avtaler detaljer og pris sammen med en foresatt før en jobb bekreftes.</p>
       </form>
     </div>
   </section>
@@ -145,16 +146,6 @@
 </footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('bookingForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const service=document.getElementById('service').value;
-    const name=document.getElementById('name').value.trim();
-    const contact=document.getElementById('contact').value.trim();
-    const details=document.getElementById('details').value.trim();
-    const result=document.getElementById('result');
-    result.style.display='block';
-    result.textContent='Forespørselen er klar, men ikke sendt: '+service+'. Husk å avtale med HjelpHjem via kontaktinformasjonen når den er lagt inn.';
-  });
 </script>
 </body>
 </html>
