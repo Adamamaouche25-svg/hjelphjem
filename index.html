@@ -33,7 +33,9 @@
     label{display:block;font-weight:800;font-size:.92rem;margin:15px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d8e0e9;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:105px;resize:vertical}
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{font-size:.84rem;color:var(--muted);margin:14px 0 0}.result{display:none;margin-top:16px;padding:15px;border-radius:12px;background:#eaf8f0;color:#175a37;font-weight:700}
     footer{background:#0d1c2e;color:#d6e0eb;padding:28px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:900;color:white;font-size:1.2rem}
-    @media(max-width:850px){.hero-grid,.booking-grid{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.hero-card img{height:250px}}
+
+    .reviews-wrap{max-width:850px;margin:auto}.review-card{background:white;border:1px solid #e7edf4;border-radius:18px;padding:22px;box-shadow:0 10px 30px #12243a0a}.review-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}.review-form{background:white;border:1px solid #e7edf4;border-radius:20px;padding:26px;box-shadow:0 12px 35px #12243a0b}.review-form label{display:block;font-weight:700;margin:13px 0 6px}.review-form input,.review-form select,.review-form textarea{width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:10px;font:inherit}.review-form textarea{min-height:110px;resize:vertical}.review-note{font-size:.9rem;color:#607084;margin:12px 0 0}.stars{color:#e6a700;font-size:1.1rem;letter-spacing:2px}
+    @media(max-width:850px){.hero-grid,.booking-grid{grid-template-columns:1fr}.review-list{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.hero-card img{height:250px}}
     @media(max-width:560px){nav{height:auto;padding:16px 0;align-items:flex-start}.navlinks{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:.85rem}.navlinks .btn{padding:9px 12px}.hero{padding:55px 0}.services,.why-grid,.form-row{grid-template-columns:1fr}section{padding:56px 0}.service img{height:190px}}
   </style>
 </head>
@@ -45,6 +47,7 @@
       <div class="navlinks">
         <a href="#tjenester">Tjenester</a>
         <a href="#omoss">Om oss</a>
+        <a href="#anmeldelser">Anmeldelser</a>
         <a class="btn" href="#bestill">Bestill hjelp</a>
       </div>
     </nav>
@@ -108,6 +111,42 @@
         <div class="why-card"><div class="icon">🤝</div><h3>Avtales på forhånd</h3><p>Vi blir enige om oppgaven, tidspunktet og prisen før jobben starter.</p></div>
         <div class="why-card"><div class="icon">✨</div><h3>Småjobber gjort enkelt</h3><p>Praktisk hjelp til oppgaver som gjør dagen litt lettere.</p></div>
       </div>
+    </div>
+  </section>
+
+
+  <section id="anmeldelser">
+    <div class="wrap reviews-wrap">
+      <div class="section-head">
+        <h2>Hva synes kundene våre?</h2>
+        <p>Har du brukt HjelpHjem? Vi setter pris på at du deler erfaringen din.</p>
+      </div>
+      <div class="review-list">
+        <article class="review-card">
+          <div class="stars" aria-label="Fem stjerner">★★★★★</div>
+          <h3>Din anmeldelse kan vises her</h3>
+          <p>Vi viser bare anmeldelser som er sendt inn av ekte kunder og godkjent før publisering.</p>
+        </article>
+        <article class="review-card">
+          <h3>⭐ Del din erfaring</h3>
+          <p>Fortell gjerne hva du fikk hjelp med, og hvordan du synes arbeidet gikk.</p>
+        </article>
+      </div>
+      <form class="review-form" action="https://formsubmit.app/f/qpy6afv4d4" method="POST">
+        <input type="hidden" name="_subject" value="Ny kundeanmeldelse fra HjelpHjem">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+        <h3 style="margin:0;color:#12243a">Skriv en anmeldelse</h3>
+        <label for="review-name">Fornavn eller kallenavn</label>
+        <input id="review-name" name="navn" maxlength="40" required placeholder="Hva skal vi kalle deg?">
+        <label for="review-rating">Hvor fornøyd var du?</label>
+        <select id="review-rating" name="vurdering" required>
+          <option value="">Velg antall stjerner</option><option>5 av 5 stjerner</option><option>4 av 5 stjerner</option><option>3 av 5 stjerner</option><option>2 av 5 stjerner</option><option>1 av 5 stjerner</option>
+        </select>
+        <label for="review-text">Din anmeldelse</label>
+        <textarea id="review-text" name="anmeldelse" maxlength="600" required placeholder="Hva fikk du hjelp med, og hvordan gikk det?"></textarea>
+        <button class="btn" style="width:100%;margin-top:16px" type="submit">Send anmeldelse</button>
+        <p class="review-note">Anmeldelsen sendes til HjelpHjem på e-post. Den blir ikke publisert automatisk. Vi leser og godkjenner den først. Ikke skriv telefonnummer, adresse eller andre private opplysninger.</p>
+      </form>
     </div>
   </section>
 
