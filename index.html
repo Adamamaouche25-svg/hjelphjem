@@ -1,19 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="no">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HjelpHjem</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#243447;line-height:1.6}header{border-bottom:1px solid #e5eaf0}nav,.wrap{max-width:1050px;margin:auto;padding:20px}.brand{font-size:24px;font-weight:900;color:#142b45;text-decoration:none}.brand span{color:#2563eb}.links{float:right;display:flex;gap:18px}.links a{color:#243447;text-decoration:none;font-weight:bold;font-size:14px}.hero{background:#edf3fc;padding:75px 20px}.hero .wrap{padding:0}.eyebrow{color:#2563eb;font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:13px}h1{font-size:clamp(40px,7vw,64px);line-height:1.05;color:#142b45;margin:12px 0}h2{font-size:32px;color:#142b45;margin:0 0 12px}.hero p,.intro{font-size:18px;max-width:620px;color:#58697d}.btn{display:inline-block;background:#2563eb;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold;margin-top:10px}section{padding:60px 20px}.cards,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}.card{background:#f2f6fb;padding:22px;border-radius:14px}.card h3{color:#142b45;margin-top:0}.step{border-left:4px solid #2563eb;padding:8px 16px}#slik{background:#f8fafc}.contact{background:#142b45;color:white;padding:32px;border-radius:16px}.contact h2{color:white}.contact p{color:#e1e9f3}footer{text-align:center;padding:25px;color:#718096;font-size:14px}@media(max-width:650px){nav{padding:16px}.links{float:none;display:flex;flex-wrap:wrap;margin-top:12px}.hero{padding:55px 20px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HjelpHjem tilbyr hjelp med bilvask, sykkelvask, snømåking og hagearbeid i Nadaberg.">
+  <title>HjelpHjem | Litt hjelp gjør hverdagen enklere</title>
+  <style>
+    :root{--navy:#12243a;--blue:#2463eb;--mint:#dff7ec;--ink:#172334;--muted:#607084;--paper:#f6f8fb;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--white);position:sticky;top:0;z-index:10;border-bottom:1px solid #e8edf3}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:1.55rem;font-weight:900;letter-spacing:-.7px;color:var(--navy)}.brand span{color:var(--blue)}
+    .navlinks{display:flex;align-items:center;gap:26px;color:#435268;font-weight:700;font-size:.95rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 19px;font-weight:800;background:var(--blue);color:white;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(.96)}.btn.light{background:white;color:var(--navy)}
+    .hero{background:linear-gradient(115deg,#12243a 0%,#1d426a 65%,#2463eb 100%);color:white;padding:78px 0 72px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+    .eyebrow{display:inline-block;background:#ffffff1c;border:1px solid #ffffff35;padding:7px 12px;border-radius:999px;font-size:.84rem;font-weight:800;letter-spacing:.3px}
+    h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.03;letter-spacing:-2px;margin:20px 0}
+    .hero p{font-size:1.12rem;color:#e0eaf5;max-width:560px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-card{background:#ffffff12;border:1px solid #ffffff2c;border-radius:24px;padding:14px;box-shadow:0 24px 70px #07182c55}
+    .hero-card img{display:block;width:100%;height:310px;object-fit:cover;border-radius:16px}
+    .hero-note{display:flex;justify-content:space-between;gap:10px;padding:14px 8px 4px;color:#e9f2fc;font-weight:700}
+    section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 38px}.section-head h2{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-1px;margin:0 0 10px;color:var(--navy)}.section-head p{color:var(--muted);margin:0}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .service{background:white;border:1px solid #e9eef4;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #1b35500a}
+    .service img{width:100%;height:165px;object-fit:cover;display:block}.service-body{padding:18px}.service h3{margin:0 0 6px;color:var(--navy)}.service p{margin:0;color:var(--muted);font-size:.94rem}
+    .why{background:var(--mint)}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why-card{background:#ffffffc9;padding:24px;border-radius:18px}.why-card .icon{font-size:1.8rem}.why-card h3{margin:10px 0 5px;color:var(--navy)}.why-card p{margin:0;color:var(--muted)}
+    .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.contact-panel{background:var(--navy);color:white;padding:30px;border-radius:22px}.contact-panel h2{font-size:2rem;line-height:1.1;margin:0 0 12px}.contact-panel p{color:#d4dfec}.contact-line{border-top:1px solid #ffffff30;padding-top:16px;margin-top:18px;color:#edf4fc}
+    form{background:white;border:1px solid #e8edf3;border-radius:22px;padding:28px;box-shadow:0 10px 35px #1b35500a}
+    label{display:block;font-weight:800;font-size:.92rem;margin:15px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d8e0e9;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:105px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{font-size:.84rem;color:var(--muted);margin:14px 0 0}.result{display:none;margin-top:16px;padding:15px;border-radius:12px;background:#eaf8f0;color:#175a37;font-weight:700}
+    footer{background:#0d1c2e;color:#d6e0eb;padding:28px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{font-weight:900;color:white;font-size:1.2rem}
+
+    .reviews-wrap{max-width:850px;margin:auto}.review-card{background:white;border:1px solid #e7edf4;border-radius:18px;padding:22px;box-shadow:0 10px 30px #12243a0a}.review-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}.review-form{background:white;border:1px solid #e7edf4;border-radius:20px;padding:26px;box-shadow:0 12px 35px #12243a0b}.review-form label{display:block;font-weight:700;margin:13px 0 6px}.review-form input,.review-form select,.review-form textarea{width:100%;padding:13px;border:1px solid #d8e0ea;border-radius:10px;font:inherit}.review-form textarea{min-height:110px;resize:vertical}.review-note{font-size:.9rem;color:#607084;margin:12px 0 0}.stars{color:#e6a700;font-size:1.1rem;letter-spacing:2px}
+    @media(max-width:850px){.hero-grid,.booking-grid{grid-template-columns:1fr}.review-list{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.hero-card img{height:250px}}
+    @media(max-width:560px){nav{height:auto;padding:16px 0;align-items:flex-start}.navlinks{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:.85rem}.navlinks .btn{padding:9px 12px}.hero{padding:55px 0}.services,.why-grid,.form-row{grid-template-columns:1fr}section{padding:56px 0}.service img{height:190px}}
+  </style>
 </head>
 <body>
-<header><nav><a class="brand" href="#hjem">Hjelp<span>Hjem</span></a><div class="links"><a href="#hjem">Hjem</a><a href="#tjenester">Tjenester</a><a href="#slik">Slik fungerer det</a><a href="#kontakt">Kontakt</a></div></nav></header>
-<main>
-<section class="hero" id="hjem"><div class="wrap"><div class="eyebrow">En hjelpende hånd i nærmiljøet</div><h1>Litt hjelp.<br>Stor forskjell.</h1><p>HjelpHjem gjør det enklere å få hjelp med små oppgaver i hverdagen – på en enkel og hyggelig måte.</p><a class="btn" href="#kontakt">Ta kontakt</a></div></section>
-<section id="tjenester"><div class="wrap"><div class="eyebrow">Hva kan vi hjelpe med?</div><h2>Små oppgaver, enklere hverdag</h2><p class="intro">Eksempler på enkle oppgaver det kan være mulig å få hjelp med:</p><div class="cards"><div class="card"><h3>Rydding</h3><p>Hjelp med å holde orden i rom, bod eller andre områder.</p></div><div class="card"><h3>Enkel rengjøring</h3><p>Lett støvtørking, kosting og andre enkle ryddeoppgaver.</p></div><div class="card"><h3>Små ærender</h3><p>Enkle ærender etter nærmere avtale.</p></div><div class="card"><h3>Utearbeid</h3><p>For eksempel løvrydding eller enkel hagehjelp.</p></div></div></div></section>
-<section id="slik"><div class="wrap"><div class="eyebrow">Enkelt og oversiktlig</div><h2>Slik fungerer det</h2><div class="steps"><div class="step"><b>1. Beskriv oppgaven</b><p>Fortell kort hva du trenger hjelp med.</p></div><div class="step"><b>2. Avtal detaljene</b><p>Avklar tid, sted og hva oppgaven innebærer.</p></div><div class="step"><b>3. Få hjelp</b><p>Oppgaven gjennomføres som avtalt.</p></div></div></div></section>
-<section id="kontakt"><div class="wrap"><div class="contact"><div class="eyebrow" style="color:#9fc1ff">Kontakt</div><h2>Har du en oppgave?</h2><p>Ta kontakt for å fortelle hva du trenger hjelp med. Avtal alltid oppgaven og detaljene på forhånd.</p><p><b>Kontaktinformasjon legges inn her før nettsiden tas i bruk.</b></p></div></div></section>
-</main><footer>© 2026 HjelpHjem. Litt hjelp. Stor forskjell.</footer>
-</body></html>
+<header>
+  <div class="wrap">
+    <nav>
+     <a class="brand" href="#hjem">
+<img src="9E51428B-76DC-4A2D-9E6C-9792F18CC8A6.png" alt="HjelpHjem logo" <a class="brand" href="#hjem">
+<img src="9E51428B-76DC-4A2D-9E6C-9792F18CC8A6.png" alt="HjelpHjem logo" style="height:75px;width:auto;object-fit:contain;">
+</a>
+</a>
+      <div class="navlinks">
+        <a href="#tjenester">Tjenester</a>
+        <a href="#omoss">Om oss</a>
+        <a href="#anmeldelser">Anmeldelser</a>
+        <a class="btn" href="#bestill">Bestill hjelp</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="hjem">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">LOKAL HJELP I NADABERG</span>
+        <h1>Litt hjelp.<br>En enklere hverdag.</h1>
+        <p>Trenger du hjelp med bilvask, sykkelvask, snømåking eller hagearbeid? HjelpHjem gjør småjobbene litt enklere.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#bestill">Bestill en tjeneste</a>
+          <a class="btn light" href="#tjenester">Se hva vi tilbyr</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85" alt="Bil som blir vasket">
+        <div class="hero-note"><span>HjelpHjem</span><span>En hjelpende hånd nær deg</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tjenester">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Hva kan vi hjelpe deg med?</h2>
+        <p>Velg tjenesten du trenger, så finner vi ut av resten sammen.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80" alt="Bilvask" onerror="this.src='https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=700&q=80'">
+          <div class="service-body"><h3>🚗 Bilvask</h3><p>Gi bilen en enkel vask og et friskere utseende.</p></div>
+        </article>
+        <article class="service">
+          <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=700&q=80" alt="Sykkel">
+          <div class="service-body"><h3>🚲 Sykkelvask</h3><p>Få bort skitt og støv fra sykkelen.</p></div>
+        </article>
+        <article class="service">
+          <img src="https://images.unsplash.com/photo-1457269449834-928af64c684d?auto=format&fit=crop&w=700&q=80" alt="Snødekket vei">
+          <div class="service-body"><h3>❄️ Snømåking</h3><p>Hjelp med å måke snø ved inngang og gangvei.</p></div>
+        </article>
+        <article class="service">
+          <img src="https://images.unsplash.com/photo-1599685315640-4ec7b6b8c7b4?auto=format&fit=crop&w=700&q=80" alt="Hagearbeid">
+          <div class="service-body"><h3>🌿 Hagearbeid</h3><p>Enkle oppgaver som raking og rydding ute.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="omoss">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Om HjelpHjem</h2>
+        <p>Et lite lokalt ungdomsprosjekt med mål om å gjøre hverdagen enklere.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" style="grid-column:1/-1">
+          <div class="icon">🌟</div>
+          <h3>Drevet av to venner – med støtte fra foresatte</h3>
+          <p>Vi er to venner som driver HjelpHjem sammen som et lokalt ungdomsprosjekt. En av oss er 13 år. Vi tilbyr hjelp med bilvask, sykkelvask, snømåking og enkle hageoppgaver. Foresatte hjelper oss med kundekontakt, avtaler og betaling, slik at alt foregår på en trygg og ryddig måte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="anmeldelser">
+    <div class="wrap reviews-wrap">
+      <div class="section-head">
+        <h2>Hva synes kundene våre?</h2>
+        <p>Har du brukt HjelpHjem? Vi setter pris på at du deler erfaringen din.</p>
+      </div>
+      <div class="review-list">
+        <article class="review-card">
+          <div class="stars" aria-label="Fem stjerner">★★★★★</div>
+          <h3>Din anmeldelse kan vises her</h3>
+          <p>Vi viser bare anmeldelser som er sendt inn av ekte kunder og godkjent før publisering.</p>
+        </article>
+        <article class="review-card">
+          <h3>⭐ Del din erfaring</h3>
+          <p>Fortell gjerne hva du fikk hjelp med, og hvordan du synes arbeidet gikk.</p>
+        </article>
+      </div>
+      <form class="review-form" action="https://formsubmit.app/f/qpy6afv4d4" method="POST">
+        <input type="hidden" name="_subject" value="Ny kundeanmeldelse fra HjelpHjem">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+        <h3 style="margin:0;color:#12243a">Skriv en anmeldelse</h3>
+        <label for="review-name">Fornavn eller kallenavn</label>
+        <input id="review-name" name="navn" maxlength="40" required placeholder="Hva skal vi kalle deg?">
+        <label for="review-rating">Hvor fornøyd var du?</label>
+        <select id="review-rating" name="vurdering" required>
+          <option value="">Velg antall stjerner</option><option>5 av 5 stjerner</option><option>4 av 5 stjerner</option><option>3 av 5 stjerner</option><option>2 av 5 stjerner</option><option>1 av 5 stjerner</option>
+        </select>
+        <label for="review-text">Din anmeldelse</label>
+        <textarea id="review-text" name="anmeldelse" maxlength="600" required placeholder="Hva fikk du hjelp med, og hvordan gikk det?"></textarea>
+        <button class="btn" style="width:100%;margin-top:16px" type="submit">Send anmeldelse</button>
+        <p class="review-note">Anmeldelsen sendes til HjelpHjem på e-post. Den blir ikke publisert automatisk. Vi leser og godkjenner den først. Ikke skriv telefonnummer, adresse eller andre private opplysninger.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="bestill">
+    <div class="wrap booking-grid">
+      <div class="contact-panel">
+        <h2>Trenger du en hjelpende hånd?</h2>
+        <p>Send en forespørsel i skjemaet. Vi kan avtale detaljene og pris før noe bestilles.</p>
+        <div class="contact-line"><strong>📍 Område</strong><br>Nadaberg</div>
+        <div class="contact-line"><strong>📞 Telefon</strong><br>Legg inn et godkjent kontaktnummer her før publisering.</div>
+        <div class="contact-line"><strong>✉️ E-post</strong><br>Legg inn bedriftens e-postadresse her før publisering.</div>
+      </div>
+      <form id="bookingForm" action="https://formsubmit.app/f/qpy6afv4d4" method="POST">
+        <input type="hidden" name="_subject" value="Ny forespørsel fra HjelpHjem">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+        <h2 style="margin:0;color:#12243a">Send en forespørsel</h2>
+        <p style="margin:5px 0 14px;color:#607084">Fyll inn det som trengs, så kan dere avtale videre.</p>
+        <label for="service">Hva trenger du hjelp med?</label>
+        <select id="service" name="tjeneste" required>
+          <option value="">Velg en tjeneste</option><option>Bilvask</option><option>Sykkelvask</option><option>Snømåking</option><option>Hagearbeid</option><option>Annet</option>
+        </select>
+        <div class="form-row">
+          <div><label for="name">Navn</label><input id="name" name="navn" required placeholder="Ditt navn"></div>
+          <div><label for="contact">Hvordan kan vi kontakte deg?</label><input id="contact" name="kontaktinformasjon" required placeholder="Telefon eller e-post"></div>
+        </div>
+        <label for="details">Beskriv gjerne oppgaven</label>
+        <textarea id="details" name="beskrivelse" placeholder="Hva ønsker du hjelp med? Når passer det?"></textarea>
+        <button class="btn" style="width:100%;margin-top:18px" type="submit">Send forespørsel</button>
+        <p class="notice">Ikke skriv sensitive opplysninger eller full hjemmeadresse i skjemaet. HjelpHjem avtaler detaljer og pris sammen med en foresatt før en jobb bekreftes.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-row"><div><div class="footer-brand">HjelpHjem</div><div>En hjelpende hånd i Nadaberg.</div></div><div>© <span id="year"></span> HjelpHjem</div></div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
